@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance - Teacher Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard">
+<nav class="navbar">
+    <h1>Teacher Dashboard</h1>
+    <div class="navbar-links">
+        <a href="/teacher/dashboard">Dashboard</a>
+        <a href="/teacher/mark-attendance">Mark Attendance</a>
+        <a href="/teacher/reports">Reports</a>
+        <a href="/teacher/timetable">Timetable</a>
+        <a href="/teacher/add-student">Add Student</a>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</nav>
+
+<div class="page-header">
+    <h2>Mark Attendance - {{CLASS_NAME}}</h2>
+    <p>Date: {{TODAY_DATE}}</p>
+</div>
+
+<div class="table-container">
+    <!--MESSAGE-->
+
+    <form action="/teacher/mark-attendance" method="POST">
+        <input type="hidden" name="attendanceDate" value="{{TODAY_DATE}}">
+
+        <table>
+            <thead>
+            <tr>
+                <th>Roll No</th>
+                <th>Student Name</th>
+                <th>Attendance</th>
+            </tr>
+            </thead>
+            <tbody>
+            {{STUDENT_ROWS}}
+            </tbody>
+        </table>
+
+        <div style="padding: 20px 30px; text-align: center;">
+            <button type="submit" class="btn">Save Attendance</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

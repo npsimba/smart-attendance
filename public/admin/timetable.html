@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Timetable - Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard">
+<div class="navbar">
+  <h1>📅 Manage Timetable</h1>
+  <div class="navbar-links">
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/add-student">Add Student</a>
+    <a href="/admin/add-teacher">Add Teacher</a>
+    <a href="/admin/timetable">Timetable</a>
+    <a href="/logout" class="logout-btn">Logout</a>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Add Timetable Entry Form -->
+  <div style="background: white; border-radius: 15px; padding: 25px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+    <h2 style="color: #667eea; margin-top: 0;">Add New Timetable Entry</h2>
+    <form method="POST" style="display: grid; gap: 15px;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        <div>
+          <label style="display: block; margin-bottom: 8px; color: #333; font-weight: 500;">Class:</label>
+          <input type="text" name="className" required style="width: 100%; padding: 12px 15px; border: 2px solid #e1e1e1; border-radius: 8px; font-size: 16px;">
+        </div>
+        <div>
+          <label style="display: block; margin-bottom: 8px; color: #333; font-weight: 500;">Day of Week:</label>
+          <select name="dayOfWeek" required style="width: 100%; padding: 12px 15px; border: 2px solid #e1e1e1; border-radius: 8px; font-size: 16px;">
+            <option value="">-- Select Day --</option>
+            <option value="Monday">Monday</option>
+            <option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option value="Friday">Friday</option>
+            <option value="Saturday">Saturday</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        <div>
+          <label style="display: block; margin-bottom: 8px; color: #333; font-weight: 500;">Time Slot:</label>
+          <input type="text" name="timeSlot" placeholder="e.g., 9:00 AM - 10:00 AM" required style="width: 100%; padding: 12px 15px; border: 2px solid #e1e1e1; border-radius: 8px; font-size: 16px;">
+        </div>
+        <div>
+          <label style="display: block; margin-bottom: 8px; color: #333; font-weight: 500;">Subject:</label>
+          <input type="text" name="subject" required style="width: 100%; padding: 12px 15px; border: 2px solid #e1e1e1; border-radius: 8px; font-size: 16px;">
+        </div>
+      </div>
+
+      <div>
+        <label style="display: block; margin-bottom: 8px; color: #333; font-weight: 500;">Teacher:</label>
+        <select name="teacherId" required style="width: 100%; padding: 12px 15px; border: 2px solid #e1e1e1; border-radius: 8px; font-size: 16px;">
+          <option value="">-- Select Teacher --</option>
+          {{TEACHER_OPTIONS}}
+        </select>
+      </div>
+
+      <button type="submit" style="padding: 12px 25px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer;">Add Entry</button>
+    </form>
+  </div>
+
+  <!-- Filter Timetable -->
+  <div style="background: white; padding: 20px 30px; margin: 20px 0; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+    <h3 style="color: #667eea; margin-top: 0;">Filter Timetable</h3>
+    <form method="GET" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 15px; align-items: flex-end;">
+      <div>
+        <label for="classFilter" style="display: block; margin-bottom: 8px; color: #333; font-weight: 500;">Filter by Class:</label>
+        <select name="class" id="classFilter" style="width: 100%; padding: 10px 15px; border: 2px solid #e1e1e1; border-radius: 8px; font-size: 16px;">
+          {{CLASS_OPTIONS}}
+        </select>
+      </div>
+      <div>
+        <label for="dayFilter" style="display: block; margin-bottom: 8px; color: #333; font-weight: 500;">Filter by Day:</label>
+        <select name="day" id="dayFilter" style="width: 100%; padding: 10px 15px; border: 2px solid #e1e1e1; border-radius: 8px; font-size: 16px;">
+          {{DAY_OPTIONS}}
+        </select>
+      </div>
+      <button type="submit" style="padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer;">Filter</button>
+    </form>
+  </div>
+
+  <!-- Timetable Display -->
+  <div style="background: white; border-radius: 15px; padding: 25px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.08); overflow-x: auto;">
+    <h3 style="color: #667eea; margin-top: 0;">Current Timetable</h3>
+    <table style="width: 100%; border-collapse: collapse;">
+      <thead>
+      <tr style="background: #f8f9fa;">
+        <th style="padding: 15px; text-align: left; border-bottom: 1px solid #eee; color: #333; font-weight: 600;">Class</th>
+        <th style="padding: 15px; text-align: left; border-bottom: 1px solid #eee; color: #333; font-weight: 600;">Day</th>
+        <th style="padding: 15px; text-align: left; border-bottom: 1px solid #eee; color: #333; font-weight: 600;">Time</th>
+        <th style="padding: 15px; text-align: left; border-bottom: 1px solid #eee; color: #333; font-weight: 600;">Subject</th>
+        <th style="padding: 15px; text-align: left; border-bottom: 1px solid #eee; color: #333; font-weight: 600;">Teacher</th>
+        <th style="padding: 15px; text-align: left; border-bottom: 1px solid #eee; color: #333; font-weight: 600;">Action</th>
+      </tr>
+      </thead>
+      <tbody>
+      {{TIMETABLE_ROWS}}
+      </tbody>
+    </table>
+  </div>
+
+  <div style="text-align: center; padding: 20px;">
+    <a href="/admin/dashboard" style="padding: 12px 25px; background: #6c757d; color: white; text-decoration: none; border-radius: 8px; font-size: 16px; display: inline-block;">Back to Dashboard</a>
+  </div>
+</div>
+
+</body>
+</html>

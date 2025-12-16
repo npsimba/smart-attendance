@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Attendance System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard">
+<nav class="navbar">
+  <h1>Admin Dashboard</h1>
+  <div class="navbar-links">
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/students">Students</a>
+    <a href="/admin/teachers">Teachers</a>
+    <a href="/admin/timetable">Timetable</a>
+    <a href="/logout" class="logout-btn">Logout</a>
+  </div>
+</nav>
+
+<div class="welcome-section">
+  <h2>Welcome, {{ADMIN_NAME}}</h2>
+  <p>Manage your institution's attendance system from here.</p>
+  <div class="info-grid">
+    <div class="info-item">
+      <label>Total Students</label>
+      <span>{{STUDENT_COUNT}}</span>
+    </div>
+    <div class="info-item">
+      <label>Total Teachers</label>
+      <span>{{TEACHER_COUNT}}</span>
+    </div>
+  </div>
+</div>
+
+<h3 style="padding: 0 30px; color: #333;">Quick Actions</h3>
+<div class="quick-actions">
+  <a href="/admin/add-student" class="action-card">
+    <div class="action-icon icon-students">+</div>
+    <div>
+      <strong>Add Student</strong>
+      <p style="font-size: 13px; color: #666;">Register new student</p>
+    </div>
+  </a>
+  <a href="/admin/add-teacher" class="action-card">
+    <div class="action-icon icon-teachers">+</div>
+    <div>
+      <strong>Add Teacher</strong>
+      <p style="font-size: 13px; color: #666;">Register new teacher</p>
+    </div>
+  </a>
+  <a href="/admin/students" class="action-card">
+    <div class="action-icon icon-students">S</div>
+    <div>
+      <strong>View Students</strong>
+      <p style="font-size: 13px; color: #666;">See all students</p>
+    </div>
+  </a>
+  <a href="/admin/teachers" class="action-card">
+    <div class="action-icon icon-teachers">T</div>
+    <div>
+      <strong>View Teachers</strong>
+      <p style="font-size: 13px; color: #666;">See all teachers</p>
+    </div>
+  </a>
+  <a href="/admin/timetable" class="action-card">
+    <div class="action-icon icon-timetable">C</div>
+    <div>
+      <strong>Manage Timetable</strong>
+      <p style="font-size: 13px; color: #666;">Create class schedule</p>
+    </div>
+  </a>
+</div>
+</body>
+</html>

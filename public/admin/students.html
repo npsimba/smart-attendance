@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Students - Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard">
+<nav class="navbar">
+    <h1>Admin Dashboard</h1>
+    <div class="navbar-links">
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/students">Students</a>
+        <a href="/admin/teachers">Teachers</a>
+        <a href="/admin/timetable">Timetable</a>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</nav>
+
+<div class="page-header">
+    <h2>All Students</h2>
+    <a href="/admin/add-student" class="btn">+ Add Student</a>
+</div>
+
+<div class="filter-section" style="background: white; padding: 20px 30px; margin: 20px 0; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+    <label for="classSelect" style="font-weight: 600; color: #333; margin-right: 10px;">Filter by Class:</label>
+    <form method="GET" style="display: inline;">
+        <select name="class" id="classSelect" onchange="this.form.submit()" style="padding: 10px 15px; border: 2px solid #e1e1e1; border-radius: 8px; font-size: 16px; cursor: pointer; min-width: 200px;">
+            {{CLASS_OPTIONS}}
+        </select>
+    </form>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+        <tr>
+            <th>Roll Number</th>
+            <th>Name</th>
+            <th>Class</th>
+            <th>Username</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        {{STUDENT_ROWS}}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

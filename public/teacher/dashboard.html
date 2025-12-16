@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard - Attendance System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard">
+<nav class="navbar">
+  <h1>Teacher Dashboard</h1>
+  <div class="navbar-links">
+    <a href="/teacher/dashboard">Dashboard</a>
+    <a href="/teacher/mark-attendance">Mark Attendance</a>
+    <a href="/teacher/reports">Reports</a>
+    <a href="/teacher/timetable">Timetable</a>
+    <a href="/teacher/add-student">Add Student</a>
+    <a href="/logout" class="logout-btn">Logout</a>
+  </div>
+</nav>
+
+<div class="welcome-section">
+  <h2>Welcome, {{TEACHER_NAME}}</h2>
+  <p>Manage attendance for your assigned class.</p>
+  <div class="info-grid">
+    <div class="info-item">
+      <label>Subject</label>
+      <span>{{SUBJECT}}</span>
+    </div>
+    <div class="info-item">
+      <label>Assigned Class</label>
+      <span>{{ASSIGNED_CLASS}}</span>
+    </div>
+    <div class="info-item">
+      <label>Total Students</label>
+      <span>{{STUDENT_COUNT}}</span>
+    </div>
+  </div>
+</div>
+
+<h3 style="padding: 0 30px; color: #333;">Class Timetable</h3>
+<div class="table-container" style="margin: 20px 0;">
+  <table>
+    <thead>
+    <tr>
+      <th>Day</th>
+      <th>Time Slot</th>
+      <th>Subject</th>
+    </tr>
+    </thead>
+    <tbody>
+    {{TIMETABLE_ROWS}}
+    </tbody>
+  </table>
+</div>
+
+<h3 style="padding: 0 30px; color: #333;">Quick Actions</h3>
+<div class="quick-actions">
+  <a href="/teacher/mark-attendance" class="action-card">
+    <div class="action-icon icon-attendance">A</div>
+    <div>
+      <strong>Mark Attendance</strong>
+      <p style="font-size: 13px; color: #666;">Take today's attendance</p>
+    </div>
+  </a>
+  <a href="/teacher/reports" class="action-card">
+    <div class="action-icon icon-reports">R</div>
+    <div>
+      <strong>View Reports</strong>
+      <p style="font-size: 13px; color: #666;">Monthly attendance report</p>
+    </div>
+  </a>
+  <a href="/teacher/add-student" class="action-card">
+    <div class="action-icon icon-students">+</div>
+    <div>
+      <strong>Add Student</strong>
+      <p style="font-size: 13px; color: #666;">Add temporary student</p>
+    </div>
+  </a>
+</div>
+</body>
+</html>

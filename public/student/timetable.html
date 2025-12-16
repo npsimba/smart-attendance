@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timetable - Student Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard">
+<nav class="navbar">
+  <h1>Student Dashboard</h1>
+  <div class="navbar-links">
+    <a href="/student/dashboard">Dashboard</a>
+    <a href="/student/attendance">Attendance History</a>
+    <a href="/student/timetable">Timetable</a>
+    <a href="/logout" class="logout-btn">Logout</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h2>Class Timetable - {{CLASS_NAME}}</h2>
+</div>
+
+<div class="table-container">
+  <table>
+    <thead>
+    <tr>
+      <th>Day</th>
+      <th>Time</th>
+      <th>Subject</th>
+      <th>Teacher</th>
+    </tr>
+    </thead>
+    <tbody>
+    {{TIMETABLE_ROWS}}
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

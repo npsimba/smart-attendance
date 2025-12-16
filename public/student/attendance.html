@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance History - Student Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard">
+<nav class="navbar">
+    <h1>Student Dashboard</h1>
+    <div class="navbar-links">
+        <a href="/student/dashboard">Dashboard</a>
+        <a href="/student/attendance">Attendance History</a>
+        <a href="/student/timetable">Timetable</a>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</nav>
+
+<div class="page-header">
+    <h2>Attendance History - {{STUDENT_NAME}}</h2>
+</div>
+
+<div class="cards-container">
+    <div class="card" style="text-align: center;">
+        <h2>Overall Attendance</h2>
+        <div class="percentage-circle good" style="margin: 20px auto;">
+            {{ATTENDANCE_PERCENTAGE}}%
+        </div>
+    </div>
+</div>
+
+<div class="table-container">
+    <h3 style="margin-bottom: 20px;">All Records</h3>
+    <table>
+        <thead>
+        <tr>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        {{ATTENDANCE_ROWS}}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

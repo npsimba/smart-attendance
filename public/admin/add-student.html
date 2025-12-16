@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Student - Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard">
+<nav class="navbar">
+  <h1>Admin Dashboard</h1>
+  <div class="navbar-links">
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/students">Students</a>
+    <a href="/admin/teachers">Teachers</a>
+    <a href="/admin/timetable">Timetable</a>
+    <a href="/logout" class="logout-btn">Logout</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h2>Add New Student</h2>
+  <a href="/admin/students" class="btn btn-secondary">View All Students</a>
+</div>
+
+<div class="form-container">
+  <!--MESSAGE-->
+
+  <form action="/admin/add-student" method="POST">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required placeholder="Enter student's full name">
+      </div>
+      <div class="form-group">
+        <label for="rollNumber">Roll Number</label>
+        <input type="text" id="rollNumber" name="rollNumber" required placeholder="e.g., CS101">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="className">Class</label>
+        <input type="text" id="className" name="className" required placeholder="e.g., 10-A, CSE-2024">
+      </div>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required placeholder="Login username">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required placeholder="Set password for student">
+    </div>
+
+    <button type="submit" class="btn">Add Student</button>
+    <a href="/admin/dashboard" class="btn btn-secondary" style="margin-left: 10px;">Cancel</a>
+  </form>
+</div>
+</body>
+</html>

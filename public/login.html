@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Attendance Management System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="login-container">
+  <div class="login-box">
+    <h1>Attendance System</h1>
+    <p class="subtitle">Smart Online Attendance Management</p>
+
+    <!--ERROR_MESSAGE-->
+
+    <form action="/login" method="POST">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required placeholder="Enter your username">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required placeholder="Enter your password">
+      </div>
+
+      <button type="submit" class="btn btn-full">Login</button>
+    </form>
+
+    <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid #eee; text-align: center; color: #666; font-size: 13px;">
+      <p><strong>Demo Credentials:</strong></p>
+      <p style="margin-top: 5px;">Admin: admin / admin123</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

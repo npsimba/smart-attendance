@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - Attendance System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard">
+<nav class="navbar">
+  <h1>Student Dashboard</h1>
+  <div class="navbar-links">
+    <a href="/student/dashboard">Dashboard</a>
+    <a href="/student/attendance">Attendance History</a>
+    <a href="/student/timetable">Timetable</a>
+    <a href="/logout" class="logout-btn">Logout</a>
+  </div>
+</nav>
+
+<div class="welcome-section">
+  <h2>Welcome, {{STUDENT_NAME}}</h2>
+  <p>View your attendance and class schedule.</p>
+  <div class="info-grid">
+    <div class="info-item">
+      <label>Class</label>
+      <span>{{CLASS_NAME}}</span>
+    </div>
+    <div class="info-item">
+      <label>Roll Number</label>
+      <span>{{ROLL_NUMBER}}</span>
+    </div>
+  </div>
+</div>
+
+<div class="cards-container">
+  <div class="card">
+    <h2>Attendance Percentage</h2>
+    <div class="percentage-circle {{STATUS_CLASS}}">
+      {{ATTENDANCE_PERCENTAGE}}%
+    </div>
+    <p style="text-align: center; color: #666;">
+      Keep it above 75% for good standing!
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Recent Attendance</h2>
+    <table style="margin-top: 15px;">
+      <thead>
+      <tr>
+        <th>Date</th>
+        <th>Status</th>
+      </tr>
+      </thead>
+      <tbody>
+      {{RECENT_ATTENDANCE}}
+      </tbody>
+    </table>
+    <a href="/student/attendance" style="display: block; margin-top: 15px; color: #667eea;">View Full History</a>
+  </div>
+</div>
+
+<h3 style="padding: 0 30px; color: #333;">Quick Links</h3>
+<div class="quick-actions">
+  <a href="/student/attendance" class="action-card">
+    <div class="action-icon icon-attendance">A</div>
+    <div>
+      <strong>Attendance History</strong>
+      <p style="font-size: 13px; color: #666;">View all attendance records</p>
+    </div>
+  </a>
+  <a href="/student/timetable" class="action-card">
+    <div class="action-icon icon-timetable">T</div>
+    <div>
+      <strong>Class Timetable</strong>
+      <p style="font-size: 13px; color: #666;">View your class schedule</p>
+    </div>
+  </a>
+</div>
+</body>
+</html>

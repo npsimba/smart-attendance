@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Teachers - Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard">
+<div class="navbar">
+  <h1>👨‍🏫 Teachers List</h1>
+  <div class="navbar-links">
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/add-student">Add Student</a>
+    <a href="/admin/add-teacher">Add Teacher</a>
+    <a href="/admin/timetable">Timetable</a>
+    <a href="/logout" class="logout-btn">Logout</a>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Class Filter -->
+  <div style="background: white; padding: 20px 30px; margin: 20px 0; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+    <label for="classSelect" style="font-weight: 600; color: #333; margin-right: 10px;">Filter by Class:</label>
+    <form method="GET" style="display: inline;">
+      <select name="class" id="classSelect" onchange="this.form.submit()" style="padding: 10px 15px; border: 2px solid #e1e1e1; border-radius: 8px; font-size: 16px; cursor: pointer; min-width: 200px;">
+        {{CLASS_OPTIONS}}
+      </select>
+    </form>
+  </div>
+
+  <!-- Teachers Table -->
+  <div style="background: white; border-radius: 15px; padding: 25px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.08); overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse;">
+      <thead>
+      <tr style="background: #f8f9fa;">
+        <th style="padding: 15px; text-align: left; border-bottom: 1px solid #eee; color: #333; font-weight: 600;">Name</th>
+        <th style="padding: 15px; text-align: left; border-bottom: 1px solid #eee; color: #333; font-weight: 600;">Subject</th>
+        <th style="padding: 15px; text-align: left; border-bottom: 1px solid #eee; color: #333; font-weight: 600;">Assigned Class</th>
+        <th style="padding: 15px; text-align: left; border-bottom: 1px solid #eee; color: #333; font-weight: 600;">Username</th>
+        <th style="padding: 15px; text-align: left; border-bottom: 1px solid #eee; color: #333; font-weight: 600;">Action</th>
+      </tr>
+      </thead>
+      <tbody>
+      {{TEACHER_ROWS}}
+      </tbody>
+    </table>
+  </div>
+
+  <div style="text-align: center; padding: 20px;">
+    <a href="/admin/dashboard" style="padding: 12px 25px; background: #6c757d; color: white; text-decoration: none; border-radius: 8px; font-size: 16px; display: inline-block;">Back to Dashboard</a>
+  </div>
+</div>
+
+</body>
+</html>
